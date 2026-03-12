@@ -1,0 +1,141 @@
+/* Make everything feel more mobile/modern */
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+  text-align: center;
+}
+
+/* Animated swirl background */
+body::before {
+  content: "";
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 30% 30%, #516e5b 0%, transparent 40%),
+              radial-gradient(circle at 70% 60%, #4a8062 0%, transparent 40%),
+              radial-gradient(circle at 50% 80%, #74c69d 0%, transparent 40%);
+  animation: swirl 20s linear infinite;
+  z-index: -1;
+  opacity: 0.6;
+}
+
+@keyframes swirl {
+  0% {
+    transform: rotate(0deg);
+  }
+  120% {
+    transform: rotate(360deg);
+  }
+}
+
+.header h1 {
+  font-size: 72px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #001407, #eff1f0);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-align: center;
+}
+
+
+
+
+/* Calendar Grid */
+
+.calendarGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 12px;
+  max-width: 1000px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.weekCard {
+  background: white;
+  padding: 18px;
+  border-radius: 16px;
+  cursor: pointer;
+  text-align: center;
+  transition: 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.weekCard:hover {
+  transform: translateY(-3px);
+}
+
+.weekCard.positive {
+  background: #d4f8d4;
+}
+
+.weekCard.negative {
+  background: #ffd6d6;
+}
+
+/* Tracker Card */
+
+.tracker {
+  background: transparent;
+  padding: 25px;
+  border-radius: 20px;
+  max-width: 420px;
+  margin: 30px auto;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+/* Modern Inputs */
+
+input {
+  width: 93%;
+  padding: 12px 14px;
+  margin: 8px 0;
+  border-radius: 14px;
+  border: 1px solid #ddd;
+  outline: none;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+input:focus {
+  border-color: #4caf50;
+  box-shadow: 0 0 0 2px rgba(76,175,80,0.2);
+}
+
+/* Modern Buttons */
+
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 14px;
+  background: #4caf50;
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #43a047;
+  transform: translateY(-2px);
+}
+
+/* Back Button */
+
+.backButton {
+  background: #e0e0e0;
+  color: black;
+}
+
+.backButton:hover {
+  background: #d5d5d5;
+}
+
